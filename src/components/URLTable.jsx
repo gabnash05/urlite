@@ -45,8 +45,9 @@ export default function URLTable({ urlData, handleDeleteUrl }) {
         body: JSON.stringify({ name: names[id] }),
       });
 
-      if(!response.ok) {
-        console.error('Server error changing Name:', error);
+      if (!response.ok) { 
+        const errorData = await response.json().catch(() => ({}));
+        throw new Error(errorData.message || `HTTP error! status: ${response.status}`);
       } 
 
     } catch {
